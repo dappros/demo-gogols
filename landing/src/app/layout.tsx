@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ConditionalHeader } from "@/components/ConditionalHeader";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { ToastProvider } from "@/components/ToastProvider";
+import { AppConfigProvider } from "@/components/AppConfigProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +27,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <AppConfigProvider>
+          <ThemeProvider>
+            <ConditionalHeader />
+            {children}
+            <ToastProvider />
+          </ThemeProvider>
+        </AppConfigProvider>
       </body>
     </html>
   );

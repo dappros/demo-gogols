@@ -11,14 +11,32 @@ Specialized AI agents — digital souls that learn your world and act on your be
 ### Installation
 
 ```bash
-# Install dependencies
+# Install dependencies for landing page
 npm install
 
-# Run development server
+# Install dependencies for the app (if not already done)
+cd ../app && npm install && cd ../landing
+```
+
+### Running Development Servers
+
+```bash
+# Run both landing page AND app together (recommended)
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the site.
+This will start:
+- **Landing Page**: [http://localhost:3001](http://localhost:3001)
+- **App**: [http://localhost:3000](http://localhost:3000)
+
+**Individual servers:**
+```bash
+# Run only landing page
+npm run dev:landing-only
+
+# Run only app
+npm run dev:app-only
+```
 
 ### Build
 
